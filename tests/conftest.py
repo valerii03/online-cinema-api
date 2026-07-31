@@ -4,7 +4,6 @@ os.environ["SECRET_KEY"] = "test-secret"
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import select
 
 from app.db.session import Base, SessionLocal, engine
 from app.main import app
@@ -29,7 +28,9 @@ def client():
 def active_user():
     with SessionLocal() as db:
         user = User(email="user@example.com", hashed_password=hash_password("Strong123"), is_active=True)
-        db.add(user); db.commit(); db.refresh(user)
+        db.add(user)
+        db.commit()
+        db.refresh(user)
         return user.id
 
 
@@ -37,7 +38,9 @@ def active_user():
 def moderator():
     with SessionLocal() as db:
         user = User(email="mod@example.com", hashed_password=hash_password("Strong123"), is_active=True, role=UserRole.MODERATOR)
-        db.add(user); db.commit(); db.refresh(user)
+        db.add(user)
+        db.commit()
+        db.refresh(user)
         return user.id
 
 
@@ -47,7 +50,9 @@ def movie():
         movie = Movie(name="Interstellar", year=2014, duration=169, imdb=8.7,
                       description="A science fiction space exploration movie.", price=9.99,
                       genre="Sci-Fi", director="Christopher Nolan", actors="Matthew McConaughey")
-        db.add(movie); db.commit(); db.refresh(movie)
+        db.add(movie)
+        db.commit()
+        db.refresh(movie)
         return movie.id
 
 

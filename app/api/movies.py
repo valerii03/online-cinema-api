@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_current_user, require_moderator
+from app.api.deps import require_moderator
 from app.db.session import get_db
 from app.models import Movie, User
 from app.schemas.movies import MovieCreate, MovieResponse, MovieUpdate
