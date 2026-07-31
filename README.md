@@ -117,9 +117,9 @@ docs(api): document cart and order actions
 ## GitHub protection
 
 In repository Settings → Branches, protect `main` and `develop`:
-- require a pull request;
-- require at least two approving reviews;
-- dismiss stale approvals;
-- require CI status checks;
-- require conversation resolution;
+- require a pull request,
+- require at least two approving reviews,
+- dismiss stale approvals,
+- require CI status checks,
+- require conversation resolution,
 - disable direct pushes.
